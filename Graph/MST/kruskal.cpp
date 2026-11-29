@@ -2,7 +2,6 @@
 using namespace std;
 
 const int N  = 1e5 + 500;
-
 pair<int , pair<int , int>> edge[N];
 int par[N] , Rank[N];
 vector<pair<int , int>> e;
