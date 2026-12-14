@@ -21,38 +21,29 @@ const int MIN = -2e9 - 100;
 
 void solve()
 {
-    int n;
+    ll n;
     cin >> n;
-    int a[n];
+    ll a[n];
     fo(i , n) cin >> a[i];
-    if(n == 2){
-        if(min(a[0] , a[1]) * 2 > max(a[0] , a[1])){
-            cout << "YES\n";
+    //solution 2
+    ll y = ((2 * a[0]) - a[1]) / (n + 1);
+    ll x = y - a[0] + a[1];
+    if(x < 0 || y < 0){
+        cout << "NO\n";
+        return;
+    }
+    fo(i , n){
+        a[i] -= x * (ll)(i + 1);
+        a[i] -= y * (ll)(n - i);
+    } 
+    fo(i , n){
+        if(a[i] != 0){
+            cout << "NO\n";
             return;
         }
     }
-    if(a[n - 1] < a[0]) reverse(a , a + n);
-    int d = a[1] - a[0];
-    fo(i , n - 1){
-        if(a[i + 1] - a[i] != d){
-            cout << "NO\n";
-            return ;
-        }
-    }
-    if(a[0]%2 != d%2 || d == 0){
-        cout << "NO\n";
-        return;
-    }
-    if(a[0] * 2 < a[1]){
-        cout << "NO\n";
-        return;
-    }
-    for(int i = 0; i < n; i++)
-        a[i] = a[i] + (d < 0 ? d * (n - i) : -d * (i + 1));
-        
-    cout << (a[0] >= 0 && a[0] % (n + 1) == 0 ? "YES" : "NO") << endl;
+    cout << "YES\n";
 }
-
 int main(){
     ios::sync_with_stdio(false); cin.tie(NULL);
     int t = 1;
